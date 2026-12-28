@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcheck — Application Status</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Transcheck</span>
+            <span class="brand-tag">Application Status</span>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn btn-secondary btn-sm" type="button" id="resetBtn">Reset Status</button>
+          <button class="btn btn-primary btn-sm" type="button" id="printBtn">Print Status</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero & Checklist Completion -->
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            App Ref: TC-2026-0418
+          </div>
+          <h1 id="heroHeading">Application Progress Tracker</h1>
+          <p class="hero-sub">
+            Track your pending, in-progress, and completed translation tasks in one place. Update any task status below to recalculate your live checklist completion.
+          </p>
+        </div>
+
+        <div class="hero-progress" aria-live="polite">
+          <div class="hp-top">
+            <span>Checklist Completion</span>
+            <strong id="heroPercent">0%</strong>
+          </div>
+          <div class="hp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="heroBarWrap">
+            <span id="heroBar" style="width: 0%"></span>
+          </div>
+          <div class="hp-meta">
+            <span id="heroCounts">0 / 0 completed</span>
+            <span id="heroBadge">In Progress</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Stat Cards -->
+      <section class="stats-grid" aria-label="Task status summary">
+        <div class="stat-card stat-pending">
+          <span class="stat-label">Pending Tasks</span>
+          <strong class="stat-value" id="statPending">0</strong>
+        </div>
+        <div class="stat-card stat-progress">
+          <span class="stat-label">In Progress</span>
+          <strong class="stat-value" id="statInProgress">0</strong>
+        </div>
+        <div class="stat-card stat-completed">
+          <span class="stat-label">Completed</span>
+          <strong class="stat-value" id="statCompleted">0</strong>
+        </div>
+        <div class="stat-card stat-total">
+          <span class="stat-label">Checklist Done</span>
+          <strong class="stat-value" id="statPercent">0%</strong>
+        </div>
+      </section>
+
+      <!-- Overall Stage Tracker -->
+      <section class="stage-strip-card" aria-label="Application stage tracker">
+        <div class="section-head-compact">
+          <h2>Stage Overview</h2>
+          <span id="stageSummaryText">Updating live from your tasks</span>
+        </div>
+        <div class="stage-strip" id="stageStrip"></div>
+      </section>
+
+      <!-- Filter Tabs & Task List -->
+      <section class="tasks-section" aria-labelledby="tasksHeading">
+        <div class="toolbar">
+          <div>
+            <h2 id="tasksHeading">Application Tasks</h2>
+            <p class="sub-copy">Change a task's status dropdown to update your overall progress.</p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter tasks by status">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all">
+              All <span class="tab-count" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="pending">
+              Pending <span class="tab-count" id="countPending">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="in_progress">
+              In Progress <span class="tab-count" id="countInProgress">0</span>
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="completed">
+              Completed <span class="tab-count" id="countCompleted">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </section>
+
+      <!-- Status Columns Summary -->
+      <section class="columns-grid" aria-label="Tasks grouped by status">
+        <div class="status-col">
+          <div class="col-head">
+            <h3>Pending</h3>
+            <span class="pill pill-amber" id="colPendingBadge">0</span>
+          </div>
+          <ul class="mini-list" id="colPendingList"></ul>
+        </div>
+
+        <div class="status-col">
+          <div class="col-head">
+            <h3>In Progress</h3>
+            <span class="pill pill-blue" id="colProgressBadge">0</span>
+          </div>
+          <ul class="mini-list" id="colProgressList"></ul>
+        </div>
+
+        <div class="status-col">
+          <div class="col-head">
+            <h3>Completed</h3>
+            <span class="pill pill-emerald" id="colCompletedBadge">0</span>
+          </div>
+          <ul class="mini-list" id="colCompletedList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
